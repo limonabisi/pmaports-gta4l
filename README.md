@@ -91,7 +91,7 @@ hand: one image works on every variant.
 | `hx83102e_hlt_auo_video` | Himax HX83102E | `Himax_firmware_hlt_auo.bin` |
 | `hx83102e_txd_auo_video` | Himax HX83102E | `Himax_firmware_txd_auo.bin` |
 | `hx83102e_txd_auo_al_video` | Himax HX83102E | `Himax_firmware_txd_auo_al.bin` |
-| `hx83102e_lide_hsd_video` | Himax HX83102E | `Himax_firmware_lide_hsd.bin` |
+| `hx83102e_lide_hsd_video` ✅ tested | Himax HX83102E | `Himax_firmware_lide_hsd.bin` |
 | `hx83102e_tianma_tianma_al_video` | Himax HX83102E | `Himax_firmware_tianma_tianma.bin` |
 | `hx83102e_djn_jdi_video` | Himax HX83102E | `Himax_firmware_djn_jdi.bin` |
 

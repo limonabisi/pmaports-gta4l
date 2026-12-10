@@ -39,6 +39,7 @@ source="
 	90-gta4l-jack.rules
 	90-gta4l-scan.conf
 	90-gta4l-touch.rules
+	gta4l-touch-modules.conf
 	90-gta4l-wakeup.rules
 	Samsung-Galaxy-Tab-A7.conf
 	gta4l-HiFi.conf
@@ -94,6 +95,10 @@ package() {
 		"$pkgdir"/etc/pam.d/systemd-user
 
 	install -Dm644 "$srcdir"/90-gta4l-touch.rules -t "$pkgdir"/usr/lib/udev/rules.d/
+	# The device's modalias is spi:nt36523-spi (novatek is first in compatible),
+	# so udev never loads the Himax module on its own. Load it at boot.
+	install -Dm644 "$srcdir"/gta4l-touch-modules.conf \
+		"$pkgdir"/usr/lib/modules-load.d/gta4l-touch.conf
 	install -Dm644 "$srcdir"/90-gta4l-jack.rules -t "$pkgdir"/usr/lib/udev/rules.d/
 	install -Dm644 "$srcdir"/90-gta4l-wakeup.rules -t "$pkgdir"/usr/lib/udev/rules.d/
 
@@ -157,7 +162,8 @@ e70bae17df23dcaaaea0e2d3616556f04baa23f8ee1357785c0f539bf97282d8ddff53953e155b72
 a09c8ce7f49e09359ea8be6bb2c560ce881ddb557dedddb09f08b210ce2257b0072332810c0cffd4fd96daab93b6639576c97be9c4e9f29b18362950b41cccba  80-gta4l-user.preset
 bd33c740991b942112dddfdfe02e215ec5262c14eb72a63297cded7dc6038f94429013af233deb23dd9479bfac4aab1ef714eee2a0910858d8fd22ec6a33f286  90-gta4l-jack.rules
 4315f6d465b26dcafae0c4de6390895d417d14d8c44395a0c3fc8de3c2e41a159ac90372c19695427dfd005a575e0fa757d72cf0fce8a037fc33b4ad42805c9c  90-gta4l-scan.conf
-658ea574a286967d182d17b8656d05494810f021ab252569e51e1cb8489a877aaa36d99f30c499847a40c67c47129408e0bda14a3f178e2d624e07a9e263f14d  90-gta4l-touch.rules
+b8f2eae4ac463d5fff448ea67db8d526aed37b61d0a09e39e1fa720ffd718da3df6b28e5ecf87833629d2ffb92c0d1ba6ff46b883aaa2edb4e42eabeed440eaa  90-gta4l-touch.rules
+0a6a4c8ba87bff1a8f88f35896f406a4b5188a76b072992e1b19fc6b9238e1699684522e5b71a0305cf488e83f981a74fd9d5b77be87095c6c1dbb532c71c437  gta4l-touch-modules.conf
 d9cc73aed07268d303b125d32ffea95e2f743eb81cf25d3477183a43d627d3de45c331093649777e8d890f99fbc905cfdb7dfe12f08e0e33893076fa4b89763f  90-gta4l-wakeup.rules
 054a8c167f708bb8d79368e2772ab9ce561d8fea84b596d60709fc900c692742ab2201d341fec19ae9e93166afc74ea40f526721c24fbf9ef19a73dba3ecfe34  Samsung-Galaxy-Tab-A7.conf
 516592340aec343e86e1355390d4104905873c1300da515fd69c7b289b0af3dcd4216851a303b528d669ae9359ae5814cd24a908c1880bc0c427d0d3e27699c2  gta4l-HiFi.conf
